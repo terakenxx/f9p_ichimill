@@ -11,19 +11,19 @@ def generate_launch_description():
     #config_file = os.path.join(package_share, 'config', 'config.yaml')
     config_file = '/data/rsf_config/ichimill_param/config.yaml'
 
-    username = ''
-    password = ''
+    username = 'naq9a355'
+    password = 'cryss4'
     if os.path.exists(config_file):
         with open(config_file, 'r', encoding='utf-8') as stream:
             config = yaml.safe_load(stream) or {}
 
         params = config.get('f9p_ichimill', {}).get('ros__parameters', {})
-        username = params.get('username', '')
-        password = params.get('password', '')
+        username = params.get('username', 'naq9a355')
+        password = params.get('password', 'cryss4')
 
     # launchコマンドの引数を宣言
     port_arg = DeclareLaunchArgument(
-        'port', default_value='/dev/GNSS_SERIAL', description='Serial port for F9P receiver'
+        'port', default_value='/dev/ttyACM0', description='Serial port for F9P receiver'
     )
     baud_arg = DeclareLaunchArgument(
         'baud', default_value='230400', description='Baud rate for F9P receiver'
